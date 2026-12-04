@@ -7,6 +7,9 @@ export function draftRowKey(d) {
     d.mailerlite_push_status,
     d.mailerlite_push_step,
     d.mailerlite_push_error,
+    d.newsletter_campaign_id,
+    d.newsletter_sent_at,
+    d.newsletter_error,
   ].join("\0");
 }
 

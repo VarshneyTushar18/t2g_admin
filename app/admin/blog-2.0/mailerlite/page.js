@@ -180,7 +180,7 @@ export default function Blog20MailerLitePage() {
       setSuccess(
         next?.has_mailerlite_login
           ? `Saved. Bot login: ${next.mailerlite_login_email_hint || "configured"}.`
-          : "Saved Blog-2.0 MailerLite settings.",
+          : "Saved MailerLite Blogs settings.",
       );
     } catch (err) {
       setError(err.message || "Save failed");
@@ -449,8 +449,11 @@ export default function Blog20MailerLitePage() {
               disabled={!canEditModule}
             />
 
-            <h2 style={{ marginTop: "1.25rem" }}>Newsletter (coming soon)</h2>
-            <p className="b20-setup-hint">Monday campaigns — not required for blog drafts on the website.</p>
+            <h2 style={{ marginTop: "1.25rem" }}>Newsletter to subscribers</h2>
+            <p className="b20-setup-hint">
+              When a blog is <strong>published live</strong> on the MailerLite site, optionally email
+              the subscriber group (excerpt + link). Draft-only site pushes do not send email.
+            </p>
             {meta?.has_mailerlite_api_key ? (
               <p className="b20-setup-hint">API key saved ({meta.mailerlite_api_key_hint || "••••"}).</p>
             ) : null}
@@ -480,20 +483,36 @@ export default function Blog20MailerLitePage() {
                 />
               </label>
             </div>
-            <label>Subscriber group ID</label>
-            <input
-              value={form.mailerlite_group_id}
-              onChange={(e) => setForm({ ...form, mailerlite_group_id: e.target.value })}
-              disabled={!canEditModule}
-            />
-            <label>When to send newsletter</label>
+            <label>Subscriber group</label>
+            {testGroups.length > 0 ? (
+              <select
+                value={form.mailerlite_group_id}
+                onChange={(e) => setForm({ ...form, mailerlite_group_id: e.target.value })}
+                disabled={!canEditModule}
+              >
+                <option value="">Select a group…</option>
+                {testGroups.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.name} ({g.active_count ?? 0} subscribers)
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                value={form.mailerlite_group_id}
+                onChange={(e) => setForm({ ...form, mailerlite_group_id: e.target.value })}
+                placeholder="Click Test newsletter API, then pick a group"
+                disabled={!canEditModule}
+              />
+            )}
+            <label>Email subscribers when blog is published live</label>
             <select
               value={form.newsletter_send_timing}
               onChange={(e) => setForm({ ...form, newsletter_send_timing: e.target.value })}
               disabled={!canEditModule}
             >
-              <option value="scheduled">Scheduled (Monday 12:00 IST)</option>
-              <option value="on_approve">Right after approval</option>
+              <option value="on_approve">Yes — send newsletter after Publish live</option>
+              <option value="scheduled">No — scheduled only (Monday later)</option>
             </select>
             <label>Email body style</label>
             <select
@@ -501,8 +520,8 @@ export default function Blog20MailerLitePage() {
               onChange={(e) => setForm({ ...form, newsletter_mode: e.target.value })}
               disabled={!canEditModule}
             >
-              <option value="full_html">Full article</option>
-              <option value="excerpt_link">Excerpt + link</option>
+              <option value="excerpt_link">Excerpt + link (recommended)</option>
+              <option value="full_html">Full article (not used yet)</option>
             </select>
             <label>Website paste mode</label>
             <select
@@ -535,16 +554,31 @@ export default function Blog20MailerLitePage() {
       {testGroups.length > 0 && (
         <div className="b20-card" style={{ marginTop: "1rem" }}>
           <h2>Groups from MailerLite</h2>
+          <p className="b20-setup-hint">
+            Click a group to use it as the newsletter audience, then Save.
+          </p>
           <ul className="b20-checklist">
             {testGroups.map((g) => (
               <li key={g.id}>
-                <span className="b20-dot done" />
+                <span
+                  className={`b20-dot ${
+                    String(form.mailerlite_group_id) === String(g.id) ? "done" : "pending"
+                  }`}
+                />
                 <div>
                   <strong>{g.name}</strong>
                   <div style={{ fontSize: "0.85rem", color: "#64748b" }}>
                     ID: {g.id} · {g.active_count ?? "—"} subscribers
                   </div>
                 </div>
+                <button
+                  type="button"
+                  className="b20-btn b20-btn-secondary"
+                  disabled={!canEditModule}
+                  onClick={() => setForm({ ...form, mailerlite_group_id: String(g.id) })}
+                >
+                  {String(form.mailerlite_group_id) === String(g.id) ? "Selected" : "Use group"}
+                </button>
               </li>
             ))}
           </ul>

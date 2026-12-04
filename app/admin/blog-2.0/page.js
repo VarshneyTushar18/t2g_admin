@@ -41,7 +41,7 @@ export default function Blog20OverviewPage() {
       const res = await api.getOverview();
       setData(res);
     } catch (err) {
-      setError(err.message || "Failed to load Blog-2.0");
+      setError(err.message || "Failed to load MailerLite Blogs");
     } finally {
       setLoading(false);
     }
@@ -59,7 +59,7 @@ export default function Blog20OverviewPage() {
   if (authLoading || loading) {
     return (
       <div className="b20-page">
-        <p>Loading Blog-2.0…</p>
+        <p>Loading MailerLite Blogs…</p>
       </div>
     );
   }
@@ -72,7 +72,7 @@ export default function Blog20OverviewPage() {
   return (
     <div className="b20-page">
       <div className="b20-hero">
-        <h1>Blog-2.0</h1>
+        <h1>MailerLite Blogs</h1>
         <p>
           Bright CRM project — AI blog writing, website drafts, and MailerLite newsletter
           automation. Isolated from the main Tech2Globe Blog module.
@@ -142,8 +142,8 @@ export default function Blog20OverviewPage() {
             <br />
             <strong>Newsletter send:</strong>{" "}
             {data?.settings?.newsletter_send_timing === "on_approve"
-              ? "On approve"
-              : "Monday 12:00 IST"}
+              ? "After Publish live"
+              : "Scheduled (Monday later)"}
             <br />
             <strong>Newsletter format:</strong>{" "}
             {data?.settings?.newsletter_mode === "excerpt_link"

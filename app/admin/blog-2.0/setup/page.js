@@ -43,7 +43,7 @@ export default function Blog20SetupPage() {
     <div className="b20-page">
       <div className="b20-hero">
         <h1>Setup checklist</h1>
-        <p>What we need from you and the client before Blog-2.0 goes live.</p>
+        <p>What we need from you and the client before MailerLite Blogs goes live.</p>
       </div>
 
       {error && <div className="b20-alert err">{error}</div>}

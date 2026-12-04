@@ -18,7 +18,15 @@ function statusLabel(d) {
   if (s === "pushed") return "On MailerLite";
   if (s === "processing") return "Pushing…";
   if (s === "failed") return "Push failed";
-  return "Blog-2.0 only";
+  return "Admin only";
+}
+
+function newsletterLabel(d) {
+  if (d.newsletter_campaign_id && d.newsletter_sent_at) return "Newsletter: Sent";
+  if (d.newsletter_campaign_id) return "Newsletter: Campaign created";
+  if (d.newsletter_error) return `Newsletter: Failed`;
+  if (d.mailerlite_push_status === "pushed") return "Newsletter: Not sent";
+  return null;
 }
 
 function shortErrorMessage(message, max = 120) {
@@ -398,6 +406,7 @@ export default function Blog20DraftsPage() {
                 <strong className="b20-draft-title">{d.title}</strong>
                 <div className="b20-draft-meta">
                   #{d.id} · {statusLabel(d)}
+                  {newsletterLabel(d) ? ` · ${newsletterLabel(d)}` : ""}
                 </div>
                 {d.mailerlite_push_status === "failed" && d.mailerlite_push_error && (
                   <details className="b20-push-error">
@@ -405,6 +414,14 @@ export default function Blog20DraftsPage() {
                       {shortErrorMessage(d.mailerlite_push_error)}
                     </summary>
                     <pre>{d.mailerlite_push_error}</pre>
+                  </details>
+                )}
+                {d.newsletter_error && (
+                  <details className="b20-push-error">
+                    <summary>
+                      Newsletter: {shortErrorMessage(d.newsletter_error)}
+                    </summary>
+                    <pre>{d.newsletter_error}</pre>
                   </details>
                 )}
               </div>
