@@ -164,16 +164,13 @@ export default function EcommGuruAgentPage() {
       <div className="egb-hero">
         <h1>Blog Agent</h1>
         <p>
-          Bright CRM only — posts are written for the client MailerLite site (
-          <a
-            href="https://preview.mailerlite.io/preview/2583138/sites/196949098888169226/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            preview site
-          </a>
-          ). Describe a topic; the agent matches site voice and saves a draft (approval email if
-          configured).
+          Posts for{" "}
+          <a href="https://www.ecomm-guru.in" target="_blank" rel="noreferrer">
+            www.ecomm-guru.in
+          </a>{" "}
+          (WordPress). Describe a topic; the agent writes in Ecommerce Guru style, saves a draft in
+          Admin, and sends an approval email if configured. Publish happens after approval or from
+          Drafts.
         </p>
       </div>
 
@@ -231,14 +228,14 @@ export default function EcommGuruAgentPage() {
               <div className="egb-chat-welcome">
                 <h2>What blog should I write?</h2>
                 <p>
-                  Give a topic in one message. I&apos;ll write a full post in the same style as the
-                  articles already on the Bright CRM blog (construction CRM, ~800–1200 words,
-                  clear sections), save the draft, and send approval email if configured.
+                  Give a topic in one message. I&apos;ll write a full India ecommerce guide (~1000–1800
+                  words, H2 sections, featured + inline images) like existing posts on Ecommerce
+                  Guru, save the draft, and email approvers if configured.
                 </p>
                 <div className="egb-chat-suggestions">
                   {[
-                    "Write about reducing missed quotation follow-ups for construction SMBs",
-                    "Draft: How centralized client management helps general contractors",
+                    "Write about GST TCS and TDS for Amazon and Flipkart sellers in India",
+                    "Draft: Meesho seller fees, settlements, and bookkeeping basics for beginners",
                   ].map((sample) => (
                     <button
                       key={sample}
