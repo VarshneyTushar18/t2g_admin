@@ -61,27 +61,25 @@ export async function getAgentStatus() {
   return api.get(`${AGENT}/status`);
 }
 
-export const getMessages = getAgentMessages;
-
-export async function listAgentThreads() {
+export async function listThreads() {
   const data = await api.get(`${AGENT}/threads`);
   return data.threads || [];
 }
 
-export async function createAgentThread(title) {
-  const data = await api.post(`${AGENT}/threads`, { title });
+export async function createThread(title = null) {
+  const data = await api.post(`${AGENT}/threads`, title ? { title } : {});
   return data.thread;
 }
 
-export async function getAgentMessages(threadId) {
+export async function deleteThread(threadId) {
+  return api.delete(`${AGENT}/threads/${threadId}`);
+}
+
+export async function getMessages(threadId) {
   const data = await api.get(`${AGENT}/threads/${threadId}/messages`);
   return data.messages || [];
 }
 
-export async function sendAgentMessage(threadId, message) {
+export async function sendMessage(threadId, message) {
   return api.post(`${AGENT}/threads/${threadId}/messages`, { message });
-}
-
-export async function deleteAgentThread(threadId) {
-  return api.delete(`${AGENT}/threads/${threadId}`);
 }
