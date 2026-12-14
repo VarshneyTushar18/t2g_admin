@@ -135,27 +135,27 @@ export default function EcommGuruSitePostsPage() {
       {success && <div className="egb-alert ok">{success}</div>}
 
       <div className="egb-card" style={{ marginBottom: "1rem" }}>
-        <form
-          onSubmit={runSearch}
-          style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "flex-end" }}
-        >
-          <label style={{ flex: "1 1 200px" }}>
-            <span style={{ display: "block", fontSize: "0.8rem", color: "#64748b", marginBottom: 4 }}>
+        <form className="egb-toolbar" onSubmit={runSearch}>
+          <div className="egb-toolbar-field">
+            <label className="egb-field-label" htmlFor="egb-site-posts-search">
               Search title
-            </span>
+            </label>
             <input
+              id="egb-site-posts-search"
               type="search"
+              className="egb-toolbar-input"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="GST, Meesho, Flipkart…"
-              style={{ width: "100%" }}
             />
-          </label>
-          <label>
-            <span style={{ display: "block", fontSize: "0.8rem", color: "#64748b", marginBottom: 4 }}>
+          </div>
+          <div className="egb-toolbar-field">
+            <label className="egb-field-label" htmlFor="egb-site-posts-status">
               Status
-            </span>
+            </label>
             <select
+              id="egb-site-posts-status"
+              className="egb-toolbar-input"
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
@@ -168,17 +168,21 @@ export default function EcommGuruSitePostsPage() {
                 </option>
               ))}
             </select>
-          </label>
-          <button type="submit" className="egb-btn egb-btn-primary">
-            Search
-          </button>
+          </div>
+          <div className="egb-toolbar-field egb-toolbar-field--action">
+            <span className="egb-field-label egb-field-label--spacer">Search</span>
+            <button type="submit" className="egb-btn egb-btn-primary egb-toolbar-submit">
+              Search
+            </button>
+          </div>
         </form>
-        <p style={{ margin: "0.75rem 0 0", fontSize: "0.85rem", color: "#64748b" }}>
+        <p className="egb-toolbar-meta">
           {loading ? "Loading…" : `${total} post(s) · page ${page} of ${totalPages}`}
         </p>
       </div>
 
       <div className="egb-card">
+        <div className="egb-table-wrap">
         <table className="egb-table">
           <thead>
             <tr>
@@ -245,6 +249,7 @@ export default function EcommGuruSitePostsPage() {
             ))}
           </tbody>
         </table>
+        </div>
         {!loading && !posts.length && (
           <p style={{ color: "#64748b" }}>
             No posts match. Check WordPress settings or try another filter.
