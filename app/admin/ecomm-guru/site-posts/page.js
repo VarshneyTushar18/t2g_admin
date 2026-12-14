@@ -232,15 +232,15 @@ export default function EcommGuruSitePostsPage() {
                         {removingId === p.id ? "…" : "Trash"}
                       </button>
                     ) : null}
-                    {canEditModule ? (
+                    {canEditModule && p.status === "trash" ? (
                       <button
                         type="button"
                         className="egb-btn egb-btn-secondary"
                         disabled={removingId === p.id}
                         onClick={() => trashPost(p, true)}
-                        title="Permanent delete"
+                        title="Permanent delete (only from Trash)"
                       >
-                        Delete
+                        Delete forever
                       </button>
                     ) : null}
                   </div>
