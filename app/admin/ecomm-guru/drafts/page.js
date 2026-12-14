@@ -23,6 +23,7 @@ export default function EcommGuruDraftsPage() {
   const [pushingId, setPushingId] = useState(null);
   const [approvingId, setApprovingId] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
+  const [removingWpId, setRemovingWpId] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -82,8 +83,39 @@ export default function EcommGuruDraftsPage() {
     }
   };
 
+  const trashOnWordPress = async (d, permanent) => {
+    if (!d.wp_post_id && d.wordpress_push_status !== "pushed") {
+      setError("No WordPress post linked to this draft.");
+      return;
+    }
+    const msg = permanent
+      ? `Permanently DELETE post #${d.wp_post_id} on ecomm-guru.in?\n\n"${d.title}"\n\nThis cannot be undone.`
+      : `Move post #${d.wp_post_id} to Trash on WordPress?\n\n"${d.title}"`;
+    if (!confirm(msg)) return;
+    setRemovingWpId(d.id);
+    setError("");
+    setSuccess("");
+    try {
+      const res = await api.removeDraftFromWordPress(d.id, {
+        forcePermanent: permanent,
+      });
+      setSuccess(res.note || "Removed from WordPress.");
+      await load();
+    } catch (err) {
+      setError(err.message || "Failed to remove from WordPress");
+    } finally {
+      setRemovingWpId(null);
+    }
+  };
+
   const removeDraft = async (id) => {
-    if (!confirm(`Delete draft #${id} from Admin? WordPress post is not removed.`)) return;
+    if (
+      !confirm(
+        `Delete draft #${id} from Admin only?\n\nThe post on WordPress (if any) will stay. Use "Trash on site" first if you need to remove it from the website.`,
+      )
+    ) {
+      return;
+    }
     setDeletingId(id);
     try {
       await api.deleteDraft(id);
@@ -108,7 +140,10 @@ export default function EcommGuruDraftsPage() {
     <div className="egb-page">
       <div className="egb-hero">
         <h1>Drafts</h1>
-        <p>E-comm Guru blog drafts — push manually or use approval email flow.</p>
+        <p>
+          Push via approval or manually. Wrong live post? Use <strong>Trash on site</strong> or{" "}
+          <strong>Delete on site</strong> when a WP post ID is linked.
+        </p>
         <Link href="/admin/ecomm-guru/agent" className="egb-hero-link">
           Open Blog Agent →
         </Link>
@@ -133,11 +168,19 @@ export default function EcommGuruDraftsPage() {
                 <td>
                   <strong>{d.title}</strong>
                   <div style={{ fontSize: "0.8rem", color: "#64748b" }}>#{d.id} · {d.slug}</div>
-                  {d.live_url && (
-                    <a href={d.live_url} target="_blank" rel="noreferrer" style={{ fontSize: "0.8rem" }}>
-                      View on site
-                    </a>
-                  )}
+                  {d.wp_post_id ? (
+                    <div style={{ fontSize: "0.8rem", color: "#64748b" }}>
+                      WP post #{d.wp_post_id}
+                      {d.live_url && (
+                        <>
+                          {" · "}
+                          <a href={d.live_url} target="_blank" rel="noreferrer">
+                            View on site
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  ) : null}
                 </td>
                 <td>{d.status}</td>
                 <td>{statusLabel(d)}</td>
@@ -168,13 +211,34 @@ export default function EcommGuruDraftsPage() {
                       >
                         {pushingId === d.id ? "…" : "Publish live"}
                       </button>
+                      {(d.wp_post_id || d.wordpress_push_status === "pushed") && (
+                        <>
+                          <button
+                            type="button"
+                            className="egb-btn egb-btn-secondary"
+                            disabled={removingWpId === d.id}
+                            onClick={() => trashOnWordPress(d, false)}
+                          >
+                            {removingWpId === d.id ? "…" : "Trash on site"}
+                          </button>
+                          <button
+                            type="button"
+                            className="egb-btn egb-btn-secondary"
+                            disabled={removingWpId === d.id}
+                            onClick={() => trashOnWordPress(d, true)}
+                            title="Permanent delete on WordPress"
+                          >
+                            Delete on site
+                          </button>
+                        </>
+                      )}
                       <button
                         type="button"
                         className="egb-btn egb-btn-secondary"
                         disabled={deletingId === d.id}
                         onClick={() => removeDraft(d.id)}
                       >
-                        Delete
+                        Delete admin only
                       </button>
                     </div>
                   )}

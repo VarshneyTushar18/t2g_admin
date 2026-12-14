@@ -49,6 +49,12 @@ export async function pushDraftToWordPress(id, { publishLive = false } = {}) {
   });
 }
 
+export async function removeDraftFromWordPress(id, { forcePermanent = false } = {}) {
+  return api.post(`${BASE}/drafts/${id}/remove-wordpress`, {
+    force_permanent: forcePermanent,
+  });
+}
+
 export async function testApprovalEmail(payload = {}) {
   return api.post(`${BASE}/approvals/test-email`, payload);
 }
