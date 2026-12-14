@@ -94,16 +94,22 @@ export default function EcommGuruSitePostsPage() {
     setSearch(searchInput.trim());
   };
 
-  const trashPost = async (post, permanent) => {
-    const msg = permanent
-      ? `Permanently DELETE WordPress post #${post.id}?\n\n"${post.title}"\n\nCannot be undone.`
-      : `Move post #${post.id} to Trash on ecomm-guru.in?\n\n"${post.title}"`;
+  const trashPost = async (post, mode) => {
+    const msg =
+      mode === "purge"
+        ? `Remove post #${post.id} from the website completely?\n\n"${post.title}"\n\nThis trashes then permanently deletes. Cannot be undone.`
+        : mode === "forever"
+          ? `Permanently DELETE trashed post #${post.id}?\n\n"${post.title}"\n\nCannot be undone.`
+          : `Move post #${post.id} to Trash on ecomm-guru.in?\n\n"${post.title}"\n\nIt will leave the live site but stay in WordPress Trash.`;
     if (!confirm(msg)) return;
     setRemovingId(post.id);
     setError("");
     setSuccess("");
     try {
-      const res = await api.deleteWordPressPost(post.id, { forcePermanent: permanent });
+      const res = await api.deleteWordPressPost(post.id, {
+        forcePermanent: mode === "forever",
+        purgeFromSite: mode === "purge",
+      });
       setSuccess(res.note || "Updated on WordPress.");
       await load();
     } catch (err) {
@@ -127,7 +133,8 @@ export default function EcommGuruSitePostsPage() {
         <h1>Site posts</h1>
         <p>
           Live catalog from <strong>www.ecomm-guru.in</strong> via WordPress REST API. Edit full
-          content in wp-admin; trash or delete here when needed.
+          content in wp-admin. Published posts: use <strong>Move to trash</strong> (recoverable) or{" "}
+          <strong>Delete from site</strong> (gone completely).
         </p>
         <Link href="/admin/ecomm-guru/wordpress" className="egb-hero-link">
           WordPress credentials →
@@ -231,22 +238,33 @@ export default function EcommGuruSitePostsPage() {
                       </a>
                     ) : null}
                     {canEditModule && p.status !== "trash" ? (
-                      <button
-                        type="button"
-                        className="egb-btn egb-btn-secondary"
-                        disabled={removingId === p.id}
-                        onClick={() => trashPost(p, false)}
-                      >
-                        {removingId === p.id ? "…" : "Trash"}
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          className="egb-btn egb-btn-secondary"
+                          disabled={removingId === p.id}
+                          onClick={() => trashPost(p, "trash")}
+                        >
+                          {removingId === p.id ? "…" : "Move to trash"}
+                        </button>
+                        <button
+                          type="button"
+                          className="egb-btn egb-btn-secondary"
+                          disabled={removingId === p.id}
+                          onClick={() => trashPost(p, "purge")}
+                          title="Trash then permanently delete"
+                        >
+                          Delete from site
+                        </button>
+                      </>
                     ) : null}
                     {canEditModule && p.status === "trash" ? (
                       <button
                         type="button"
                         className="egb-btn egb-btn-secondary"
                         disabled={removingId === p.id}
-                        onClick={() => trashPost(p, true)}
-                        title="Permanent delete (only from Trash)"
+                        onClick={() => trashPost(p, "forever")}
+                        title="Permanent delete"
                       >
                         Delete forever
                       </button>

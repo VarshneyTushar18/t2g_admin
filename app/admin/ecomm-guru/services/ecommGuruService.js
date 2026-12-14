@@ -40,9 +40,13 @@ export async function listWordPressPosts({
   return api.get(`${BASE}/wordpress/posts${q ? `?${q}` : ""}`);
 }
 
-export async function deleteWordPressPost(wpPostId, { forcePermanent = false } = {}) {
+export async function deleteWordPressPost(
+  wpPostId,
+  { forcePermanent = false, purgeFromSite = false } = {},
+) {
   return api.delete(`${BASE}/wordpress/posts/${wpPostId}`, {
     force_permanent: forcePermanent,
+    purge_from_site: purgeFromSite,
   });
 }
 
