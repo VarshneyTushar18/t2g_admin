@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
-import * as api from "../services/blog20Service";
+import * as api from "../services/ecommGuruService";
 import "../blog-2.0.css";
 
 const DAYS = [
@@ -25,7 +25,7 @@ const DEFAULTS = {
   automation_posts_per_run: 1,
   automation_topic_source: "auto_research",
   automation_auto_niche:
-    "construction CRM, general contractors, project managers, bids, pipeline, jobsite efficiency",
+    "India ecommerce, Amazon.in Flipkart Meesho sellers, GST TCS TDS, marketplace fees, catalog SEO, D2C compliance",
   automation_posts_stagger_seconds: 120,
   timezone: "Asia/Kolkata",
 };
@@ -49,10 +49,10 @@ function statusClass(status) {
   return "b20-badge pending";
 }
 
-export default function Blog20AutomationsPage() {
+export default function EcommGuruAutomationsPage() {
   const router = useRouter();
   const { loading: authLoading, canView, canEdit, isReadOnly } = useAuth();
-  const canEditBlog20 = canEdit("blog_2_0") && !isReadOnly("blog_2_0");
+  const canEditModule = canEdit("ecomm_guru_blogs") && !isReadOnly("ecomm_guru_blogs");
 
   const [form, setForm] = useState(DEFAULTS);
   const [topics, setTopics] = useState([]);
@@ -84,7 +84,7 @@ export default function Blog20AutomationsPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!canView("blog_2_0")) router.replace("/admin");
+    if (!canView("ecomm_guru_blogs")) router.replace("/admin");
     else load();
   }, [authLoading, canView, router, load]);
 
@@ -98,7 +98,7 @@ export default function Blog20AutomationsPage() {
   };
 
   const save = async () => {
-    if (!canEditBlog20) return;
+    if (!canEditModule) return;
     setSaving(true);
     setMessage("");
     setError("");
@@ -116,7 +116,7 @@ export default function Blog20AutomationsPage() {
 
   const addTopic = async () => {
     const topic = newTopic.trim();
-    if (!topic || !canEditBlog20) return;
+    if (!topic || !canEditModule) return;
     try {
       await api.createAutomationTopic({ topic, notes: newNotes.trim() });
       setNewTopic("");
@@ -128,7 +128,7 @@ export default function Blog20AutomationsPage() {
   };
 
   const runNow = async (bootstrapResearch = false) => {
-    if (!canEditBlog20) return;
+    if (!canEditModule) return;
     setRunning(true);
     setMessage("");
     setError("");
@@ -165,8 +165,9 @@ export default function Blog20AutomationsPage() {
       <div className="b20-hero">
         <h1>Automations</h1>
         <p>
-          AI researches topics, writes Bright CRM drafts, and emails your team to approve or reject.
-          MailerLite push runs after they click Yes (same as manual drafts).
+          Server cron (every minute) checks your schedule — then AI researches topics, writes
+          Ecommerce Guru drafts, and emails approvers. WordPress publish runs when they click
+          Publish live (same as manual Blog Agent drafts).
         </p>
       </div>
 
@@ -185,7 +186,9 @@ export default function Blog20AutomationsPage() {
         <div className="b20-card" style={{ marginBottom: "1rem", background: "#fffbeb" }}>
           <p style={{ margin: 0, lineHeight: 1.55 }}>
             Add <strong>approval emails</strong> in{" "}
-            <Link href="/admin/blog-2.0/setup">Setup</Link> so automations can send Preview / Yes / No.
+            <Link href="/admin/ecomm-guru/setup">Setup</Link> /{" "}
+            <Link href="/admin/ecomm-guru/wordpress">WordPress</Link> so automations can send Preview /
+            Publish / Reject.
             Without them, drafts save but nobody gets emailed.
           </p>
         </div>
@@ -206,7 +209,7 @@ export default function Blog20AutomationsPage() {
           <input
             type="checkbox"
             checked={Boolean(form.automation_enabled)}
-            disabled={!canEditBlog20}
+            disabled={!canEditModule}
             onChange={(e) => setForm((p) => ({ ...p, automation_enabled: e.target.checked }))}
           />
           <strong>Enable scheduled automations</strong>
@@ -217,7 +220,7 @@ export default function Blog20AutomationsPage() {
             Frequency
             <select
               value={form.automation_frequency}
-              disabled={!canEditBlog20}
+              disabled={!canEditModule}
               onChange={(e) => setForm((p) => ({ ...p, automation_frequency: e.target.value }))}
             >
               <option value="daily">Daily</option>
@@ -230,7 +233,7 @@ export default function Blog20AutomationsPage() {
             <input
               type="time"
               value={form.automation_run_time}
-              disabled={!canEditBlog20}
+              disabled={!canEditModule}
               onChange={(e) => setForm((p) => ({ ...p, automation_run_time: e.target.value }))}
             />
           </label>
@@ -241,7 +244,7 @@ export default function Blog20AutomationsPage() {
               min={1}
               max={5}
               value={form.automation_posts_per_run}
-              disabled={!canEditBlog20}
+              disabled={!canEditModule}
               onChange={(e) =>
                 setForm((p) => ({
                   ...p,
@@ -262,7 +265,7 @@ export default function Blog20AutomationsPage() {
                   <button
                     key={d.id}
                     type="button"
-                    disabled={!canEditBlog20}
+                    disabled={!canEditModule}
                     className={on ? "b20-btn b20-btn-primary" : "b20-btn b20-btn-secondary"}
                     onClick={() => toggleDay(d.id)}
                   >
@@ -282,13 +285,13 @@ export default function Blog20AutomationsPage() {
                 type="radio"
                 name="topicSource"
                 checked={form.automation_topic_source === "auto_research"}
-                disabled={!canEditBlog20}
+                disabled={!canEditModule}
                 onChange={() => setForm((p) => ({ ...p, automation_topic_source: "auto_research" }))}
               />
               <span>
                 <strong>Auto research</strong> (recommended)
                 <span className="b20-radio-desc">
-                  AI picks a fresh construction CRM angle each run — no manual list needed.
+                  AI picks a fresh India ecommerce angle each run — no manual list needed.
                 </span>
               </span>
             </label>
@@ -297,7 +300,7 @@ export default function Blog20AutomationsPage() {
                 type="radio"
                 name="topicSource"
                 checked={form.automation_topic_source === "manual"}
-                disabled={!canEditBlog20}
+                disabled={!canEditModule}
                 onChange={() => setForm((p) => ({ ...p, automation_topic_source: "manual" }))}
               />
               <span>
@@ -317,22 +320,22 @@ export default function Blog20AutomationsPage() {
                 className="b20-textarea"
                 rows={3}
                 value={form.automation_auto_niche}
-                disabled={!canEditBlog20}
+                disabled={!canEditModule}
                 onChange={(e) => setForm((p) => ({ ...p, automation_auto_niche: e.target.value }))}
-                placeholder="e.g. construction CRM, bids, jobsite efficiency, Bright CRM"
+                placeholder="e.g. GST for marketplace sellers, Flipkart fees, Meesho settlements"
               />
             </div>
           ) : null}
         </div>
 
         <div className="b20-schedule-actions">
-          <button type="button" className="b20-btn b20-btn-primary" disabled={saving || !canEditBlog20} onClick={save}>
+          <button type="button" className="b20-btn b20-btn-primary" disabled={saving || !canEditModule} onClick={save}>
             {saving ? "Saving…" : "Save schedule"}
           </button>
           <button
             type="button"
             className="b20-btn b20-btn-secondary"
-            disabled={running || !canEditBlog20}
+            disabled={running || !canEditModule}
             onClick={() => runNow(form.automation_topic_source === "auto_research")}
           >
             {running ? "Writing… (2–5 min)" : "Run now"}
@@ -345,10 +348,10 @@ export default function Blog20AutomationsPage() {
         <p style={{ color: "#64748b", fontSize: "0.9rem", lineHeight: 1.5 }}>
           Queued → AI writes → <strong>draft_ready</strong> with approval email pending. Failed rows can
           be retried. View drafts in{" "}
-          <Link href="/admin/blog-2.0/drafts">Drafts</Link>.
+          <Link href="/admin/ecomm-guru/drafts">Drafts</Link>.
         </p>
 
-        {canEditBlog20 ? (
+        {canEditModule ? (
           <div className="b20-form" style={{ marginBottom: "1rem" }}>
             <input
               placeholder="Topic title or angle"
@@ -399,7 +402,7 @@ export default function Blog20AutomationsPage() {
                   {t.error_message ? (
                     <p style={{ margin: "0.25rem 0 0", fontSize: "0.85rem", color: "#b91c1c" }}>{t.error_message}</p>
                   ) : null}
-                  {canEditBlog20 && t.status === "failed" ? (
+                  {canEditModule && t.status === "failed" ? (
                     <button
                       type="button"
                       className="b20-btn"
@@ -412,7 +415,7 @@ export default function Blog20AutomationsPage() {
                       Retry
                     </button>
                   ) : null}
-                  {canEditBlog20 ? (
+                  {canEditModule ? (
                     <button
                       type="button"
                       className="b20-btn"

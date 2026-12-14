@@ -144,9 +144,14 @@ export default function EcommGuruDraftsPage() {
           Push via approval or manually. Wrong live post? Use <strong>Trash on site</strong> or{" "}
           <strong>Delete on site</strong> when a WP post ID is linked.
         </p>
-        <Link href="/admin/ecomm-guru/agent" className="egb-hero-link">
-          Open Blog Agent →
-        </Link>
+        <div style={{ marginTop: "0.75rem", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+          <Link href="/admin/ecomm-guru/agent" className="egb-hero-link">
+            Blog Agent →
+          </Link>
+          <Link href="/admin/ecomm-guru/site-posts" className="egb-hero-link">
+            All site posts →
+          </Link>
+        </div>
       </div>
 
       {error && <div className="egb-alert err">{error}</div>}

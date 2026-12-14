@@ -94,6 +94,12 @@ export default function EcommGuruOverviewPage() {
             <Link href="/admin/ecomm-guru/drafts" className="egb-btn egb-btn-secondary">
               Drafts
             </Link>
+            <Link href="/admin/ecomm-guru/site-posts" className="egb-btn egb-btn-secondary">
+              Site posts
+            </Link>
+            <Link href="/admin/ecomm-guru/automations" className="egb-btn egb-btn-secondary">
+              Automations (cron)
+            </Link>
             <Link href="/admin/ecomm-guru/agent" className="egb-btn egb-btn-secondary">
               Blog Agent
             </Link>
@@ -103,9 +109,9 @@ export default function EcommGuruOverviewPage() {
         <div className="egb-card">
           <h2>Flow</h2>
           <ol style={{ margin: 0, paddingLeft: "1.2rem", lineHeight: 1.7, color: "#475569" }}>
-            <li>Agent writes draft</li>
-            <li>Approval email → Preview / Save draft / Publish live</li>
-            <li>Backend posts to WordPress</li>
+            <li>Optional: daily/weekly cron picks a topic and AI writes a draft</li>
+            <li>Approval email → Preview / Save draft / Publish live / Reject</li>
+            <li>Backend posts to WordPress when you approve</li>
             <li>Confirmation email with live URL</li>
           </ol>
         </div>

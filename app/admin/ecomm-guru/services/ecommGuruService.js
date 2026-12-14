@@ -25,6 +25,27 @@ export async function testWordPress(payload = {}) {
   return api.post(`${BASE}/wordpress/test`, payload);
 }
 
+export async function listWordPressPosts({
+  page = 1,
+  perPage = 20,
+  status = "any",
+  search = "",
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("per_page", String(perPage));
+  if (status) params.set("status", status);
+  if (search) params.set("search", search);
+  const q = params.toString();
+  return api.get(`${BASE}/wordpress/posts${q ? `?${q}` : ""}`);
+}
+
+export async function deleteWordPressPost(wpPostId, { forcePermanent = false } = {}) {
+  return api.delete(`${BASE}/wordpress/posts/${wpPostId}`, {
+    force_permanent: forcePermanent,
+  });
+}
+
 export async function listDrafts() {
   const data = await api.get(`${BASE}/drafts`);
   return data.drafts || [];
@@ -88,4 +109,31 @@ export async function getMessages(threadId) {
 
 export async function sendMessage(threadId, message) {
   return api.post(`${AGENT}/threads/${threadId}/messages`, { message });
+}
+
+export async function getAutomations() {
+  return api.get(`${BASE}/automations`);
+}
+
+export async function saveAutomationSettings(payload) {
+  const data = await api.put(`${BASE}/automations/settings`, payload);
+  return data;
+}
+
+export async function createAutomationTopic(payload) {
+  const data = await api.post(`${BASE}/automations/topics`, payload);
+  return data.topic;
+}
+
+export async function deleteAutomationTopic(id) {
+  return api.delete(`${BASE}/automations/topics/${id}`);
+}
+
+export async function retryAutomationTopic(id) {
+  const data = await api.post(`${BASE}/automations/topics/${id}/retry`, {});
+  return data.topic;
+}
+
+export async function runAutomationsNow(options = {}) {
+  return api.post(`${BASE}/automations/run-now`, options);
 }
