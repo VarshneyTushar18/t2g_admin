@@ -49,6 +49,12 @@ const icons = {
       <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+  ecomm_guru_blogs: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M4 5h16v14H4z" strokeLinejoin="round" />
+      <path d="M8 9h8M8 13h5" strokeLinecap="round" />
+    </svg>
+  ),
   connect: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
       <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" strokeLinecap="round" strokeLinejoin="round" />
@@ -105,6 +111,11 @@ export const MODULE_THEMES = {
     accent: "#7c3aed",
     glow: "rgba(124, 58, 237, 0.35)",
     bg: "linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%)",
+  },
+  ecomm_guru_blogs: {
+    accent: "#ea580c",
+    glow: "rgba(234, 88, 12, 0.35)",
+    bg: "linear-gradient(135deg, #ffedd5 0%, #fff7ed 100%)",
   },
   connect: {
     accent: "#0891b2",

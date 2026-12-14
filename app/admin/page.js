@@ -18,6 +18,7 @@ function roleLabel(role) {
   if (role === "hr") return "HR";
   if (role === "digital_marketing") return "Digital Marketing";
   if (role === "blog_2_0_project") return "MailerLite Blogs";
+  if (role === "ecomm_guru_blogs_project") return "E-comm Guru Blogs";
   return role || "Staff";
 }
 
