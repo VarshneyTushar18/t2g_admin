@@ -54,6 +54,7 @@ export default function EcommGuruSitePostsPage() {
   const [removingId, setRemovingId] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [statusNote, setStatusNote] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -68,9 +69,11 @@ export default function EcommGuruSitePostsPage() {
       setPosts(data.posts || []);
       setTotalPages(data.total_pages || 1);
       setTotal(data.total ?? (data.posts || []).length);
+      setStatusNote(data.status_filter_note || "");
     } catch (err) {
       setError(err.message || "Failed to load site posts");
       setPosts([]);
+      setStatusNote("");
     } finally {
       setLoading(false);
     }
@@ -133,6 +136,11 @@ export default function EcommGuruSitePostsPage() {
 
       {error && <div className="egb-alert err">{error}</div>}
       {success && <div className="egb-alert ok">{success}</div>}
+      {statusNote && (
+        <div className="egb-alert warn" style={{ marginBottom: "1rem" }}>
+          {statusNote}
+        </div>
+      )}
 
       <div className="egb-card" style={{ marginBottom: "1rem" }}>
         <form className="egb-toolbar" onSubmit={runSearch}>
